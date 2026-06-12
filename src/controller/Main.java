@@ -35,6 +35,9 @@ public class Main {
                 case 2 -> {
                     GUI.verPessoas();
                 }
+                case 3 -> {
+                    GUI.updatePessoas();
+                }
             }
         }
     }

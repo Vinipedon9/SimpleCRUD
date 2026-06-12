@@ -3,6 +3,7 @@ package services;
 import model.Pessoa;
 import repository.InsertIntoDatabase;
 import repository.SelectFromDatabase;
+import repository.UpdateFromDatabase;
 
 import java.sql.SQLException;
 import java.util.ArrayList;
@@ -49,5 +50,9 @@ public class GUI {
             System.out.println("[" + contador + "]" + "ID: " + p.id + " nome: " + p.nome);
             contador++;
         }
+    }
+
+    public static void updatePessoas() throws SQLException {
+        UpdateFromDatabase.updatePessoas();
     }
 }
