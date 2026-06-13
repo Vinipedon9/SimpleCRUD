@@ -1,6 +1,7 @@
 package services;
 
 import model.Pessoa;
+import repository.DeleteFromDatabase;
 import repository.InsertIntoDatabase;
 import repository.SelectFromDatabase;
 import repository.UpdateFromDatabase;
@@ -41,7 +42,30 @@ public class GUI {
         System.out.println("Pessoa criada com sucesso!");
     }
 
-    public static void verPessoas() throws  SQLException {
+    public static boolean alert(String nome) {
+
+        System.out.println("╔══════════════════════════════════════╗");
+        System.out.println("║         ⚠  CONFIRMAR EXCLUSÃO  ⚠     ║");
+        System.out.println("╠══════════════════════════════════════╣");
+        System.out.printf("║  Item: %-30s║%n", nome);
+        System.out.println("║                                      ║");
+        System.out.println("║  Esta ação é PERMANENTE e não pode   ║");
+        System.out.println("║  ser desfeita!                       ║");
+        System.out.println("╠══════════════════════════════════════╣");
+        System.out.println("║  Tem certeza que deseja excluir?     ║");
+        System.out.println("║  [S] Sim, excluir   [N] Cancelar     ║");
+        System.out.println("╚══════════════════════════════════════╝");
+        System.out.print("  Sua escolha: (s/n) ");
+        String escolha = leia.nextLine().toLowerCase();
+
+        if (escolha.equals("s")) {
+            return true;
+        }
+        return false;
+    }
+
+
+    public static void verPessoas() throws SQLException {
         ArrayList<Pessoa> pessoas = SelectFromDatabase.getPessoas();
         GraphicElements.lines();
         GraphicElements.headerReed();
@@ -55,4 +79,10 @@ public class GUI {
     public static void updatePessoas() throws SQLException {
         UpdateFromDatabase.updatePessoas();
     }
+
+    public static void deletePessoas() throws SQLException {
+        DeleteFromDatabase.getDelete();
+    }
 }
+
+

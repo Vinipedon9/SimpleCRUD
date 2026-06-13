@@ -38,6 +38,9 @@ public class Main {
                 case 3 -> {
                     GUI.updatePessoas();
                 }
+                case 4 -> {
+                    GUI.deletePessoas();
+                }
             }
         }
     }

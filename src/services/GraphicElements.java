@@ -1,5 +1,7 @@
 package services;
 
+import java.util.Scanner;
+
 public class GraphicElements {
     public static void header(){
         System.out.println("╔══════════════════════════════════════╗");
@@ -23,6 +25,8 @@ public class GraphicElements {
         System.out.println("╚══════════════════════════╝");
         System.out.println();
     }
+
+
 
     public static void lines() {
         for (int i = 0; i < 30; i++) {

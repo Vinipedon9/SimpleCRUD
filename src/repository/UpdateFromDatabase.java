@@ -17,7 +17,7 @@ public class UpdateFromDatabase {
         int contador = 1;
         for(Pessoa p : pessoas){
             System.out.println("""
-                    [%d] %s""".formatted(contador, p.nome));
+                    [%d] %s""".formatted(p.id, p.nome));
             contador++;
         }
         System.out.println("Digite o ID do usuario que deseja alterar: ");
@@ -26,7 +26,6 @@ public class UpdateFromDatabase {
         int id = Validador.validadorID(id_teste, pessoas);
 
         GraphicElements.lines();
-        System.out.println("Nome atual: "+ pessoas.get(id - 1).nome);
         System.out.print("Digite o novo nome: ");
         String nome = leia.nextLine();
         GraphicElements.lines();
