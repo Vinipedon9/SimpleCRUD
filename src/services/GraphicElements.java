@@ -19,6 +19,13 @@ public class GraphicElements {
         System.out.println("╚══════════════════════════════════════╝");
     }
 
+    public static void headerDelete() {
+        System.out.println("╔══════════════════════════════╗");
+        System.out.println("║     🗑  Deletar Usuário       ║");
+        System.out.println("╚══════════════════════════════╝");
+        System.out.println();
+    }
+
     public static void headerReed() {
         System.out.println("╔══════════════════════════╗");
         System.out.println("║      📋Lista de Pessoas  ║");

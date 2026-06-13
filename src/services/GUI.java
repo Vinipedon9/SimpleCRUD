@@ -42,6 +42,40 @@ public class GUI {
         System.out.println("Pessoa criada com sucesso!");
     }
 
+    public static void verPessoas() throws SQLException {
+        ArrayList<Pessoa> pessoas = SelectFromDatabase.getPessoas();
+        GraphicElements.lines();
+        GraphicElements.headerReed();
+        int contador = 1;
+        for (Pessoa p : pessoas) {
+            System.out.println("[" + contador + "]" + "ID: " + p.id + " nome: " + p.nome);
+            contador++;
+        }
+    }
+
+    public static void updatePessoas() throws SQLException {
+
+        ArrayList<Pessoa> pessoas = SelectFromDatabase.getPessoas();
+        Scanner leia = new Scanner(System.in);
+
+        for(Pessoa p : pessoas){
+            System.out.println("""
+                    [%d] -> %s""".formatted(p.id, p.nome));
+
+        }
+        System.out.println("Digite o ID do usuario que deseja alterar: ");
+        String id_teste = leia.nextLine();
+
+        int id = Validador.validadorID(id_teste);
+
+        GraphicElements.lines();
+        System.out.print("Digite o novo nome: ");
+        String nome = leia.nextLine();
+        GraphicElements.lines();
+
+        UpdateFromDatabase.updatePessoas(id, nome);
+    }
+
     public static boolean alert(String nome) {
 
         System.out.println("╔══════════════════════════════════════╗");
@@ -63,25 +97,27 @@ public class GUI {
         }
         return false;
     }
-
-
-    public static void verPessoas() throws SQLException {
-        ArrayList<Pessoa> pessoas = SelectFromDatabase.getPessoas();
-        GraphicElements.lines();
-        GraphicElements.headerReed();
-        int contador = 1;
-        for (Pessoa p : pessoas) {
-            System.out.println("[" + contador + "]" + "ID: " + p.id + " nome: " + p.nome);
-            contador++;
-        }
-    }
-
-    public static void updatePessoas() throws SQLException {
-        UpdateFromDatabase.updatePessoas();
-    }
-
     public static void deletePessoas() throws SQLException {
-        DeleteFromDatabase.getDelete();
+        ArrayList<Pessoa> pessoas = SelectFromDatabase.getPessoas();
+        GraphicElements.headerDelete();
+
+        for(Pessoa p : pessoas){
+            System.out.println("""
+                    [%d] %s""".formatted(p.id, p.nome));
+
+        }
+
+        System.out.println("Digite o ID do usuario que deseja deletar: ");
+        String id_teste = leia.nextLine();
+
+        int id = Validador.validadorID(id_teste);
+
+        Pessoa pessoa = SelectFromDatabase.searchPessoaId(id);
+        var confirm = alert(pessoa.nome);
+
+        if (confirm) {
+            DeleteFromDatabase.getDelete(id);
+        }
     }
 }
 
